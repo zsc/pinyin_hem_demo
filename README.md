@@ -7,7 +7,10 @@
 - 用一个 toy expander 生成候选字符串
 - 用 **≥2 个拼音“模型”**投票，将**不一致**样本追加写入 JSONL
 
-> 说明：当前版本的 expander 与拼音模型都是 **mock / 规则映射**，目的是离线可跑并稳定触发分歧；后续再替换为 Ollama top-k 与真实模型调用。
+支持两种模式：
+
+- `--expander-mode toy` / `--pinyin-mode mock`：离线可跑（toy + 规则映射），用于快速验证流程
+- `--expander-mode ollama` / `--pinyin-mode ollama`：通过本地 Ollama 真跑（例如 `gemma3:1b` vs `gemma3:4b`）
 
 ## 运行
 
@@ -16,6 +19,24 @@ python3 prefix_grow_cli.py --iters 5
 ```
 
 默认会把分歧结果追加写到 `data/disagreements.jsonl`。
+
+## 用 Ollama 真跑（gemma3:1b vs gemma3:4b）
+
+前提：本机已启动 Ollama，并且本地已有模型（可用 `ollama list` 查看）。
+
+```bash
+python3 prefix_grow_cli.py \
+  --expander-mode ollama \
+  --pinyin-mode ollama \
+  --ollama-expand-model gemma3:1b \
+  --ollama-pinyin-models gemma3:1b,gemma3:4b \
+  --iters 3 \
+  --batch-size 8 \
+  --candidates-per-prefix 4 \
+  --expand-max-steps 2 \
+  --expand-beam-width 4 \
+  --expand-topk 5
+```
 
 ## 常用参数
 
