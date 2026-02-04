@@ -10,3 +10,4 @@ __pycache__/
 data/disagreements*.jsonl
 data/prefix_state*.json
 data/cache*.json
+reports/
