@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+*.swp
+*.swo
+
+# Demo outputs / state
+data/disagreements*.jsonl
+data/prefix_state*.json
+data/cache*.json
